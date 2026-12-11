@@ -1,0 +1,47 @@
+
+{% extends 'base.html' %}
+
+{% block title %}جزئیات مقاله | نوشتار{% endblock %}
+
+{% block content %}
+
+<section class="detail-container">
+
+    <a href="/" class="back-link">← بازگشت به فهرست مقالات</a>
+
+    <div class="detail-card">
+
+        <span class="category">{{ article.category }}</span>
+
+        <h1>{{ article.title }}</h1>
+
+        <p class="detail-authors">
+            نویسندگان: {{ article.authors }}
+        </p>
+
+        <hr>
+
+        <h3>معرفی مقاله</h3>
+        <p>{{ article.description }}</p>
+
+        <div class="detail-info">
+            <p><strong>سال انتشار:</strong> {{ article.year }}</p>
+            <p><strong>شناسه DOI:</strong> {{ article.doi }}</p>
+            <p><strong>دسته‌بندی:</strong> {{ article.category }}</p>
+        </div>
+
+        <div class="detail-actions">
+            <button type="button" onclick="alert('مقاله به فهرست مطالعه اضافه شد.')">
+                افزودن به فهرست مطالعه
+            </button>
+
+            <button type="button" onclick="alert('قابلیت اشتراک‌گذاری در نسخه بعدی تکمیل می‌شود.')">
+                اشتراک‌گذاری مقاله
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

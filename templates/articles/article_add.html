@@ -1,0 +1,62 @@
+
+{% extends 'base.html' %}
+
+{% block title %}افزودن مقاله | PaperHub{% endblock %}
+
+{% block content %}
+
+<section class="form-container">
+
+    <a href="/" class="back-link">← بازگشت به فهرست مقالات</a>
+
+    <div class="form-card">
+        <h1>افزودن مقاله جدید</h1>
+        <p>اطلاعات مقاله علمی موردنظر را وارد کنید.</p>
+
+        <form id="articleForm">
+
+            <label for="title">عنوان مقاله</label>
+            <input type="text" id="title" placeholder="عنوان مقاله را وارد کنید" required>
+
+            <label for="authors">نویسندگان</label>
+            <input type="text" id="authors" placeholder="نام نویسندگان" required>
+
+            <label for="year">سال انتشار</label>
+            <input type="number" id="year" min="1900" max="2100" placeholder="مثلاً 2024" required>
+
+            <label for="doi">شناسه DOI</label>
+            <input type="text" id="doi" placeholder="شناسه مقاله را وارد کنید">
+
+            <label for="category">دسته‌بندی</label>
+            <select id="category" required>
+                <option value="">انتخاب دسته‌بندی</option>
+                <option value="هوش مصنوعی">هوش مصنوعی</option>
+                <option value="یادگیری ماشین">یادگیری ماشین</option>
+                <option value="پردازش زبان طبیعی">پردازش زبان طبیعی</option>
+                <option value="یادگیری عمیق">یادگیری عمیق</option>
+                <option value="سایر">سایر</option>
+            </select>
+
+            <label for="description">توضیحات مقاله</label>
+            <textarea id="description" rows="5" placeholder="توضیح مختصری درباره مقاله بنویسید..." required></textarea>
+
+            <div class="form-buttons">
+                <button type="submit" class="primary-btn">ثبت مقاله</button>
+                <a href="/" class="cancel-btn">انصراف</a>
+            </div>
+
+        </form>
+    </div>
+</section>
+
+<script>
+document.getElementById('articleForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    alert('اطلاعات مقاله با موفقیت بررسی شد. ثبت نهایی در نسخه بعدی سامانه انجام می‌شود.');
+
+    this.reset();
+});
+</script>
+
+{% endblock %}

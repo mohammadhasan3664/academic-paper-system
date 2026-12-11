@@ -1,0 +1,142 @@
+
+{% extends 'base.html' %}
+
+{% block title %}خلاصه‌ها و یادداشت‌ها | نوشتار{% endblock %}
+
+{% block content %}
+
+<section class="study-page">
+
+    <div class="page-heading">
+        <h2>خلاصه‌ها و یادداشت‌های من</h2>
+        <p>مطالب مهم مقالات خود را یکجا مدیریت کنید.</p>
+    </div>
+
+    <div class="study-tabs">
+        <button class="active" onclick="showSection('summaries', this)">
+            خلاصه مقالات
+        </button>
+        <button onclick="showSection('notes', this)">
+            یادداشت‌های شخصی
+        </button>
+        <button onclick="showSection('addNote', this)">
+            افزودن یادداشت
+        </button>
+    </div>
+
+    <div class="study-search">
+        <input type="text" id="studySearch"
+               placeholder="جست‌وجو در عنوان و متن...">
+    </div>
+
+    <div id="summaries" class="study-content">
+        <h3>خلاصه مقالات</h3>
+
+        <div class="study-card">
+            <h4>Artificial Intelligence in Education</h4>
+            <p>
+                این مقاله کاربرد هوش مصنوعی در آموزش را بررسی می‌کند
+                و نقش آن را در بهبود فرایند یادگیری دانشجویان توضیح می‌دهد.
+            </p>
+            <span>دسته‌بندی: هوش مصنوعی</span>
+        </div>
+
+        <div class="study-card">
+            <h4>Machine Learning Applications</h4>
+            <p>
+                این مقاله به معرفی کاربردهای یادگیری ماشین
+                در حوزه‌های مختلف علمی و صنعتی می‌پردازد.
+            </p>
+            <span>دسته‌بندی: یادگیری ماشین</span>
+        </div>
+    </div>
+
+    <div id="notes" class="study-content" style="display:none;">
+        <h3>یادداشت‌های شخصی</h3>
+
+        <div class="study-card">
+            <h4>نکات مهم هوش مصنوعی</h4>
+            <p>
+                باید تفاوت یادگیری نظارت‌شده و بدون نظارت
+                را در مطالعه مقاله بررسی کنم.
+            </p>
+            <span>مرتبط با: Artificial Intelligence in Education</span>
+        </div>
+
+        <div class="study-card">
+            <h4>موضوعات مورد بررسی</h4>
+            <p>
+                بررسی کاربرد شبکه‌های عصبی در تحلیل داده‌ها.
+            </p>
+            <span>مرتبط با: Deep Learning and Neural Networks</span>
+        </div>
+    </div>
+
+    <div id="addNote" class="study-content" style="display:none;">
+        <h3>افزودن یادداشت جدید</h3>
+
+        <form id="noteForm" class="note-form">
+            <label>عنوان یادداشت</label>
+            <input type="text" required placeholder="عنوان یادداشت را وارد کنید">
+
+            <label>مقاله مرتبط</label>
+            <select required>
+                <option value="">انتخاب مقاله</option>
+                <option>Artificial Intelligence in Education</option>
+                <option>Machine Learning Applications</option>
+                <option>Natural Language Processing</option>
+                <option>Deep Learning and Neural Networks</option>
+            </select>
+
+            <label>متن یادداشت</label>
+            <textarea rows="5" required
+                placeholder="یادداشت خود را بنویسید..."></textarea>
+
+            <button type="submit" class="account-submit">
+                ثبت یادداشت
+            </button>
+        </form>
+    </div>
+
+</section>
+
+<script>
+    function showSection(sectionId, button) {
+        document.querySelectorAll('.study-content').forEach(section => {
+            section.style.display = 'none';
+        });
+
+        document.getElementById(sectionId).style.display = 'block';
+
+        document.querySelectorAll('.study-tabs button').forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+        button.classList.add('active');
+        document.getElementById('studySearch').value = '';
+        filterStudy();
+    }
+
+    function filterStudy() {
+        const query = document.getElementById('studySearch').value.toLowerCase();
+        const activeSection = document.querySelector('.study-content[style*="block"]');
+
+        if (!activeSection) return;
+
+        activeSection.querySelectorAll('.study-card').forEach(card => {
+            card.style.display = card.innerText.toLowerCase().includes(query)
+                ? 'block'
+                : 'none';
+        });
+    }
+
+    document.getElementById('studySearch').addEventListener('input', filterStudy);
+
+    document.getElementById('noteForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        alert('یادداشت با موفقیت بررسی شد. ذخیره نهایی در نسخه بعدی انجام می‌شود.');
+        this.reset();
+    });
+</script>
+
+{% endblock %}

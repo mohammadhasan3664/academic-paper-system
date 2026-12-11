@@ -1,0 +1,71 @@
+
+{% extends 'base.html' %}
+
+{% block title %}داشبورد کاربر | PaperHub{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div>
+        <h1>داشبورد کاربر</h1>
+        <p>به پنل مدیریت فعالیت‌های علمی خود خوش آمدید.</p>
+    </div>
+    <a href="{% url 'article_list' %}" class="primary-btn">مشاهده مقالات</a>
+</section>
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <span>مقالات مطالعه‌شده</span>
+        <strong>۱۲</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>مقالات در حال مطالعه</span>
+        <strong>۵</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>خلاصه‌های نوشته‌شده</span>
+        <strong>۸</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>مقالات به‌اشتراک‌گذاشته‌شده</span>
+        <strong>۳</strong>
+    </div>
+
+</section>
+
+<section class="dashboard-section">
+    <div class="section-title">
+        <h2>آخرین مقالات سامانه</h2>
+        <a href="{% url 'article_list' %}">مشاهده همه</a>
+    </div>
+
+    <div class="dashboard-articles">
+        {% for article in articles %}
+        <div class="dashboard-article">
+            <div>
+                <h3>{{ article.title }}</h3>
+                <p>{{ article.authors }}</p>
+            </div>
+            <a href="{% url 'article_detail' article.id %}">مشاهده مقاله</a>
+        </div>
+        {% empty %}
+        <p>مقاله‌ای برای نمایش وجود ندارد.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="dashboard-section quick-access">
+    <h2>دسترسی سریع</h2>
+    <div class="quick-links">
+        <a href="{% url 'article_add' %}">افزودن مقاله جدید</a>
+        <a href="{% url 'article_list' %}">جست‌وجوی مقالات</a>
+        <a href="#">خلاصه‌ها و یادداشت‌ها</a>
+        <a href="#">مقالات به‌اشتراک‌گذاشته‌شده</a>
+    </div>
+</section>
+
+{% endblock %}

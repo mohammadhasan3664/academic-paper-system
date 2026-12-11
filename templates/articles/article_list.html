@@ -1,0 +1,94 @@
+
+{% extends 'base.html' %}
+
+{% block title %}فهرست مقالات | نوشتار{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>به سامانه مقالات دانشجویی خوش آمدید</h1>
+    <p>مقالات علمی را پیدا کنید، بخوانید، خلاصه‌نویسی کنید و با دیگران به اشتراک بگذارید.</p>
+</section>
+
+<section class="page-heading">
+    <div>
+        <h2>کتابخانه مقالات</h2>
+        <p>مقالات علمی موجود در سامانه را مشاهده کنید.</p>
+    </div>
+    <a href="{% url 'article_add' %}" class="primary-btn">
+    + افزودن مقاله
+</a>
+</section>
+
+<section class="filters">
+    <input type="text" id="searchInput" placeholder="جست‌وجوی عنوان یا نویسنده...">
+
+    <select id="categoryFilter">
+        <option value="">همه دسته‌بندی‌ها</option>
+        {% for article in articles %}
+        <option value="{{ article.category }}">{{ article.category }}</option>
+        {% endfor %}
+    </select>
+</section>
+
+<section class="article-grid" id="articleGrid">
+
+    {% for article in articles %}
+    <article class="article-card"
+             data-title="{{ article.title|lower }}"
+             data-author="{{ article.authors|lower }}"
+             data-category="{{ article.category }}">
+
+        <span class="category">{{ article.category }}</span>
+
+        <h3>{{ article.title }}</h3>
+
+        <p class="authors">{{ article.authors }}</p>
+
+        <p>{{ article.description }}</p>
+
+        <div class="article-info">
+            <span>سال انتشار: {{ article.year }}</span>
+            <span>شناسه DOI: {{ article.doi }}</span>
+        </div>
+
+        <a href="{% url 'article_detail' article.id %}" class="details-btn">
+    مشاهده جزئیات
+</a>
+    </article>
+    {% empty %}
+    <p>مقاله‌ای برای نمایش وجود ندارد.</p>
+    {% endfor %}
+
+</section>
+
+<script>
+const searchInput = document.getElementById('searchInput');
+const categoryFilter = document.getElementById('categoryFilter');
+const cards = document.querySelectorAll('.article-card');
+
+function filterArticles() {
+    const search = searchInput.value.toLowerCase();
+    const category = categoryFilter.value;
+
+    cards.forEach(card => {
+        const title = card.dataset.title;
+        const author = card.dataset.author;
+        const cardCategory = card.dataset.category;
+
+        const matchesSearch =
+            title.includes(search) || author.includes(search);
+
+        const matchesCategory =
+            category === '' || cardCategory === category;
+
+        card.style.display =
+            matchesSearch && matchesCategory ? 'block' : 'none';
+    });
+}
+
+searchInput.addEventListener('input', filterArticles);
+categoryFilter.addEventListener('change', filterArticles);
+</script>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}نوشتار | سامانه مقالات دانشجویی{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <a href="/" class="logo">نوشتار</a>
+        <nav>
+            <a href="/">صفحه اصلی</a>
+            <a href="{% url 'dashboard' %}">داشبورد کاربر</a>
+            <a href="#">مقالات من</a>
+            <a href="{% url 'study_materials' %}">خلاصه‌ها و یادداشت‌ها</a>
+        </nav>
+        <a href="{% url 'account' %}" class="login-btn">ورود / ثبت‌نام</a>
+    </div>
+</header>
+
+<main class="container">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    سامانه مطالعه، خلاصه‌نویسی و ارزیابی مقالات دانشجویی
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+
+{% extends 'base.html' %}
+
+{% block title %}ورود و ثبت‌نام | نوشتار{% endblock %}
+
+{% block content %}
+
+<section class="account-section">
+    <div class="account-box">
+
+        <h2>به نوشتار خوش آمدید</h2>
+        <p>برای استفاده از امکانات سامانه وارد حساب خود شوید.</p>
+
+        <div class="account-tabs">
+            <button type="button" id="loginTab" class="active"
+                onclick="showLogin()">ورود</button>
+
+            <button type="button" id="registerTab"
+                onclick="showRegister()">ثبت‌نام</button>
+        </div>
+
+        <form id="loginForm">
+            <h3>ورود به حساب کاربری</h3>
+
+            <label>ایمیل</label>
+            <input type="email" placeholder="example@email.com" required>
+
+            <label>رمز عبور</label>
+            <input type="password" placeholder="رمز عبور خود را وارد کنید" required>
+
+            <button type="submit" class="account-submit">ورود</button>
+        </form>
+
+        <form id="registerForm" style="display:none;">
+            <h3>ایجاد حساب کاربری</h3>
+
+            <label>نام و نام خانوادگی</label>
+            <input type="text" placeholder="نام خود را وارد کنید" required>
+
+            <label>ایمیل</label>
+            <input type="email" placeholder="example@email.com" required>
+
+            <label>رمز عبور</label>
+            <input type="password" minlength="6"
+                placeholder="حداقل ۶ کاراکتر" required>
+
+            <label>تکرار رمز عبور</label>
+            <input type="password" minlength="6"
+                placeholder="رمز عبور را تکرار کنید" required>
+
+            <button type="submit" class="account-submit">ثبت‌نام</button>
+        </form>
+
+    </div>
+</section>
+
+<script>
+    function showLogin() {
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('registerForm').style.display = 'none';
+
+        document.getElementById('loginTab').classList.add('active');
+        document.getElementById('registerTab').classList.remove('active');
+    }
+
+    function showRegister() {
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('registerForm').style.display = 'block';
+
+        document.getElementById('registerTab').classList.add('active');
+        document.getElementById('loginTab').classList.remove('active');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        alert('فرم ورود با موفقیت بررسی شد. ورود واقعی در نسخه بعدی پیاده‌سازی می‌شود.');
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const passwords = document.querySelectorAll('#registerForm input[type="password"]');
+
+        if (passwords[0].value !== passwords[1].value) {
+            alert('رمز عبور و تکرار آن یکسان نیستند.');
+            return;
+        }
+
+        alert('فرم ثبت‌نام با موفقیت بررسی شد. ثبت حساب در نسخه بعدی انجام می‌شود.');
+    });
+</script>
+
+{% endblock %}

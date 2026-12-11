@@ -1,0 +1,39 @@
+
+[
+  {
+    "id": 1,
+    "title": "Artificial Intelligence in Education",
+    "authors": "John Smith, Mary Johnson",
+    "year": 2024,
+    "doi": "10.1000/ai-education",
+    "category": "هوش مصنوعی",
+    "description": "بررسی کاربرد هوش مصنوعی در آموزش و یادگیری دانشجویان."
+  },
+  {
+    "id": 2,
+    "title": "Machine Learning Applications",
+    "authors": "David Brown",
+    "year": 2023,
+    "doi": "10.1000/machine-learning",
+    "category": "یادگیری ماشین",
+    "description": "معرفی کاربردهای یادگیری ماشین در حوزه‌های مختلف."
+  },
+  {
+    "id": 3,
+    "title": "Natural Language Processing",
+    "authors": "Sarah Wilson",
+    "year": 2022,
+    "doi": "10.1000/nlp",
+    "category": "پردازش زبان طبیعی",
+    "description": "مروری بر روش‌ها و الگوریتم‌های پردازش زبان طبیعی."
+  },
+  {
+    "id": 4,
+    "title": "Deep Learning and Neural Networks",
+    "authors": "Michael Davis",
+    "year": 2025,
+    "doi": "10.1000/deep-learning",
+    "category": "یادگیری عمیق",
+    "description": "بررسی شبکه‌های عصبی و نقش یادگیری عمیق در تحلیل داده."
+  }
+]
